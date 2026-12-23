@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Troyvault Privacy Policy</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0c0e13; color: #eceef4; line-height: 1.65; margin: 0; padding: 32px 20px; }
+    main { max-width: 720px; margin: 0 auto; background: #141720; border: 1px solid #262c3a; border-radius: 14px; padding: 28px 24px; }
+    h1 { color: #e4be5b; margin-top: 0; font-size: 26px; }
+    h2 { color: #f3e2b0; font-size: 17px; margin-top: 24px; }
+    p, li { color: #c7cedc; font-size: 15px; }
+    .meta { font-size: 13px; color: #8c96ab; margin-bottom: 20px; }
+    a { color: #e4be5b; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Troyvault Privacy Policy</h1>
+    <p class="meta">Effective Date: December 23, 2026 · App Version 1.2.0</p>
+
+    <h2>1. Local-Only Architecture — We Never See Your Stack</h2>
+    <p>Troyvault is built as a strictly local-first precious metals vault tracker. We do not operate user accounts, cloud servers, analytics trackers, or advertising SDKs. Your holdings, purchase prices, serial numbers, storage locations, notes, PIN hash, and photos are stored exclusively on your device.</p>
+
+    <h2>2. Photos &amp; EXIF Metadata Stripping</h2>
+    <p>When you attach photos to a piece, Troyvault re-encodes the image locally on your device to strip EXIF metadata (including GPS coordinates and camera identifiers) before saving it to your local vault database. Photos are never uploaded to any server.</p>
+
+    <h2>3. Network Requests</h2>
+    <p>Troyvault uses your internet connection solely for:</p>
+    <ul>
+      <li><strong>Public Spot Prices:</strong> Fetching live precious metals spot prices (XAU, XAG, XPT, XPD) from public no-key market feeds: <code>api.gold-api.com</code>, with the open jsDelivr CDN (<code>cdn.jsdelivr.net</code>, serving the <code>@fawazahmed0/currency-api</code> dataset) as a fallback.</li>
+      <li><strong>Daily Exchange Rates:</strong> Fetching daily currency conversion rates (USD, EUR, GBP, CAD, AUD) from the open Frankfurter API (<code>api.frankfurter.app</code>).</li>
+      <li><strong>Optional Price Alerts:</strong> If you enable price alerts, Troyvault may show optional notifications and runs background spot-price checks about every 15 minutes (via Android WorkManager) against <code>api.gold-api.com</code> or jsDelivr (<code>@fawazahmed0/currency-api</code>); these checks stop when you remove your alerts.</li>
+      <li><strong>Google Play Billing:</strong> Processing and restoring the optional one-time Troyvault Pro upgrade directly through Google Play Billing. We never receive your payment card details.</li>
+    </ul>
+    <p>These requests contain no vault data, photos, or personal identifiers; as with any internet request, the service receives standard connection details such as your IP address.</p>
+    <p><strong>External Dealer Links:</strong> Tapping dealer links in the Best Prices tab opens external dealer websites (such as APMEX, JM Bullion, SD Bullion, Bullion Exchanges, Monument Metals, and Walmart) or price-comparison sites in your browser. Those sites are operated by third parties under their own privacy policies, and Troyvault does not control what they collect.</p>
+
+    <h2>4. Backups, Exports &amp; Android Auto-Backup</h2>
+    <p>Android cloud auto-backup is disabled (<code>android:allowBackup="false"</code>) so your private vault database is never silently synced to Google Drive. You control your own backups via AES-256-GCM encrypted <code>.troyvault</code> files, CSV/JSON exports, and local PDF reports.</p>
+
+    <h2>5. Security &amp; Biometrics</h2>
+    <p>Optional PIN lock hashes your PIN locally using PBKDF2-SHA256 with a random salt. Optional fingerprint or face unlock uses Android's native <code>BiometricPrompt</code> API; Troyvault never accesses or stores biometric templates.</p>
+
+    <h2>6. Contact</h2>
+    <p>If you have questions about this privacy policy, contact Gordon Gaming at <a href="mailto:vmhe7rpx@mail.grokbot.com">vmhe7rpx@mail.grokbot.com</a>.</p>
+  </main>
+</body>
+</html>
