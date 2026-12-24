@@ -3,47 +3,223 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Troyvault Privacy Policy</title>
+  <title>Troyvault: Gold &amp; Silver Vault — Private Bullion Tracker for Android</title>
+  <meta name="description" content="Private gold &amp; silver bullion tracker. 100% on-device. No ads, no accounts, no subscriptions. Coming soon to Google Play." />
+  <meta name="theme-color" content="#0B0C0F" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:title" content="Troyvault: Gold &amp; Silver Vault" />
+  <meta property="og:description" content="Private gold &amp; silver bullion tracker. 100% on-device. No ads, no accounts, no subscriptions." />
+  <meta property="og:image" content="https://ericmelita-web.github.io/troyvault/assets/icon-256.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="assets/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0c0e13; color: #eceef4; line-height: 1.65; margin: 0; padding: 32px 20px; }
-    main { max-width: 720px; margin: 0 auto; background: #141720; border: 1px solid #262c3a; border-radius: 14px; padding: 28px 24px; }
-    h1 { color: #e4be5b; margin-top: 0; font-size: 26px; }
-    h2 { color: #f3e2b0; font-size: 17px; margin-top: 24px; }
-    p, li { color: #c7cedc; font-size: 15px; }
-    .meta { font-size: 13px; color: #8c96ab; margin-bottom: 20px; }
-    a { color: #e4be5b; }
+    :root {
+      --bg: #0b0c0f; --bg2: #111319; --card: #151821; --line: #262b38;
+      --gold: #e4be5b; --gold-lt: #f3e2b0; --text: #eceef4; --muted: #a3abbd; --dim: #7d8699;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: var(--gold); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header.nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: rgba(11,12,15,.82); border-bottom: 1px solid rgba(228,190,91,.12); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: .2px; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+    .navlinks { display: flex; gap: 22px; font-size: 14px; }
+    .navlinks a { color: var(--muted); text-decoration: none; }
+    .navlinks a:hover { color: var(--gold-lt); }
+    @media (max-width: 640px) { .navlinks a.hide-sm { display: none; } }
+
+    .hero { position: relative; padding: 64px 0 40px; text-align: center; }
+    .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 70% 55% at 50% 20%, rgba(228,190,91,.16), transparent 70%); }
+    .hero .wrap { position: relative; }
+    .hero-icon { width: 128px; height: 128px; border-radius: 30px; box-shadow: 0 0 0 1px rgba(228,190,91,.35), 0 18px 60px rgba(228,190,91,.18); }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(34px, 6vw, 60px); line-height: 1.08; margin: 22px 0 14px; color: var(--gold-lt); letter-spacing: -.5px; }
+    .tagline { font-size: clamp(17px, 2.2vw, 21px); color: var(--muted); max-width: 680px; margin: 0 auto 30px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 16px; transition: transform .15s ease, box-shadow .15s ease; }
+    .btn-play { background: linear-gradient(180deg, #1c1f29, #12141b); color: var(--text); border: 1px solid rgba(228,190,91,.55); box-shadow: 0 8px 30px rgba(0,0,0,.45); cursor: default; }
+    .btn-play .play-tri { width: 0; height: 0; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 18px solid var(--gold); }
+    .btn-play small { display: block; font-weight: 600; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); line-height: 1.2; }
+    .btn-play span.lbl { display: block; text-align: left; line-height: 1.2; }
+    .btn-apk { background: transparent; color: var(--gold-lt); border: 1px solid var(--line); font-weight: 600; }
+    .btn-apk:hover { border-color: rgba(228,190,91,.6); transform: translateY(-1px); }
+    .cta-note { margin-top: 16px; font-size: 13px; color: var(--dim); }
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 34px 0 0; padding: 0; list-style: none; }
+    .pills li { border: 1px solid rgba(228,190,91,.28); background: rgba(228,190,91,.06); color: var(--gold-lt); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; }
+
+    section { padding: 64px 0; }
+    .sec-title { text-align: center; font-family: Georgia, "Times New Roman", serif; font-size: clamp(28px, 4vw, 40px); color: var(--gold-lt); margin: 0 0 10px; }
+    .sec-sub { text-align: center; color: var(--muted); max-width: 640px; margin: 0 auto 36px; }
+
+    .shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 20px 22px; -webkit-overflow-scrolling: touch; scrollbar-color: rgba(228,190,91,.4) transparent; }
+    .shot { flex: 0 0 auto; width: min(270px, 72vw); scroll-snap-align: center; margin: 0; }
+    .shot img { width: 100%; height: auto; display: block; border-radius: 22px; border: 1px solid rgba(228,190,91,.28); box-shadow: 0 18px 50px rgba(0,0,0,.55); background: #0e1016; }
+    .shot figcaption { text-align: center; color: var(--muted); font-size: 14px; margin-top: 12px; }
+    .shot figcaption b { display: block; color: var(--text); font-size: 15px; }
+    @media (min-width: 1100px) { .shots { justify-content: flex-start; } }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 860px) { .features { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
+    .feat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .feat h3 { margin: 0 0 8px; font-size: 18px; color: var(--gold-lt); }
+    .feat p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+    @media (max-width: 760px) { .plans { grid-template-columns: 1fr; } }
+    .plan { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px 26px; }
+    .plan.pro { border-color: rgba(228,190,91,.55); background: linear-gradient(180deg, #1a1a1c, #14151a); box-shadow: 0 20px 60px rgba(228,190,91,.08); }
+    .plan .kicker { font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    .plan h3 { margin: 6px 0 2px; font-size: 26px; }
+    .plan .price { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
+    .plan ul { margin: 0; padding: 0; list-style: none; }
+    .plan li { position: relative; padding: 7px 0 7px 28px; color: #cdd3e0; font-size: 15px; border-top: 1px solid rgba(255,255,255,.05); }
+    .plan li::before { content: "✓"; position: absolute; left: 4px; top: 7px; color: var(--gold); font-weight: 700; }
+
+    .privacy { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .priv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 760px) { .priv-grid { grid-template-columns: 1fr; } }
+    .priv { border: 1px solid var(--line); border-radius: 16px; padding: 22px; background: var(--card); }
+    .priv h3 { margin: 0 0 8px; font-size: 17px; color: var(--gold-lt); }
+    .priv p { margin: 0; color: var(--muted); font-size: 15px; }
+    .priv-more { text-align: center; color: var(--dim); font-size: 14px; max-width: 760px; margin: 28px auto 0; }
+
+    footer { padding: 40px 0 48px; text-align: center; color: var(--dim); font-size: 14px; }
+    footer .links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+    footer .fine { max-width: 680px; margin: 10px auto 0; font-size: 12.5px; }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Troyvault Privacy Policy</h1>
-    <p class="meta">Effective Date: December 23, 2026 · App Version 1.2.0</p>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="assets/icon-256.png" alt="" width="34" height="34" /> Troyvault</a>
+      <nav class="navlinks" aria-label="Page sections">
+        <a class="hide-sm" href="#screens">Screenshots</a>
+        <a class="hide-sm" href="#features">Features</a>
+        <a href="#pricing">Free vs Pro</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+    </div>
+  </header>
 
-    <h2>1. Local-Only Architecture — We Never See Your Stack</h2>
-    <p>Troyvault is built as a strictly local-first precious metals vault tracker. We do not operate user accounts, cloud servers, analytics trackers, or advertising SDKs. Your holdings, purchase prices, serial numbers, storage locations, notes, PIN hash, and photos are stored exclusively on your device.</p>
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <img class="hero-icon" src="assets/icon-256.png" alt="Troyvault app icon" width="128" height="128" />
+        <h1>Troyvault: Gold &amp; Silver Vault</h1>
+        <p class="tagline">Private gold &amp; silver bullion tracker. 100% on-device. No ads, no accounts, no subscriptions.</p>
+        <div class="cta">
+          <!-- PLAY_STORE_URL: on launch day, replace href="#" with the Google Play listing URL and remove aria-disabled -->
+          <a class="btn btn-play" id="PLAY_STORE_URL" href="#" aria-disabled="true" role="link">
+            <span class="play-tri" aria-hidden="true"></span>
+            <span class="lbl"><small>Coming Soon on</small>Google Play</span>
+          </a>
+          <a class="btn btn-apk" href="https://github.com/ericmelita-web/troyvault/releases/download/v1.2.0/Troyvault-v1.2.apk">Download Android beta APK (v1.2)</a>
+        </div>
+        <p class="cta-note">Android · Free download · Optional $19.99 one-time Lifetime Pro</p>
+        <ul class="pills">
+          <li>100% Local</li><li>No Ads</li><li>No Accounts</li><li>No Subscriptions</li><li>EXIF Stripped</li>
+        </ul>
+      </div>
+    </div>
 
-    <h2>2. Photos &amp; EXIF Metadata Stripping</h2>
-    <p>When you attach photos to a piece, Troyvault re-encodes the image locally on your device to strip EXIF metadata (including GPS coordinates and camera identifiers) before saving it to your local vault database. Photos are never uploaded to any server.</p>
+    <section id="screens">
+      <h2 class="sec-title">See your stack at a glance</h2>
+      <p class="sec-sub">Real screenshots from Troyvault v1.2. Swipe to browse.</p>
+      <div class="shots">
+        <figure class="shot"><img src="assets/01-vault-multivault.webp" alt="Vault screen showing total live melt value and holdings" width="560" height="1211" loading="lazy" /><figcaption><b>Your Vault</b>Live melt value, cost basis and gain/loss</figcaption></figure>
+        <figure class="shot"><img src="assets/03-spot-chart-10y.webp" alt="Spot price screen with multi-year gold chart" width="560" height="1211" loading="lazy" /><figcaption><b>Live Spot Prices</b>Multi-year charts and gold/silver ratio</figcaption></figure>
+        <figure class="shot"><img src="assets/02-catalog-fixed.webp" alt="Add bullion piece screen with built-in coin and bar catalog" width="560" height="1211" loading="lazy" /><figcaption><b>Built-In Catalog</b>160 common coins and bars to pre-fill details</figcaption></figure>
+        <figure class="shot"><img src="assets/05-scrap-karat-calc.webp" alt="Scrap and jewelry karat melt calculator" width="560" height="1211" loading="lazy" /><figcaption><b>Scrap &amp; Karat Calculator</b>10K–24K and 925 sterling melt value (Pro)</figcaption></figure>
+        <figure class="shot"><img src="assets/04-analytics-goals-vaults.webp" alt="Analytics screen with stack goals and targets" width="560" height="1211" loading="lazy" /><figcaption><b>Goals &amp; Allocation</b>Stack goals and targets with progress bars (Pro)</figcaption></figure>
+        <figure class="shot"><img src="assets/07-champagne-pro-skin.webp" alt="Troyvault with the Champagne Ivory Pro skin" width="560" height="1211" loading="lazy" /><figcaption><b>Luxury Vault Skins</b>Obsidian Foil, Champagne Ivory, Slate Platinum (Pro)</figcaption></figure>
+        <figure class="shot"><img src="assets/06-paywall-billing.webp" alt="Troyvault Lifetime Pro one-time purchase screen" width="560" height="1211" loading="lazy" /><figcaption><b>Lifetime Pro</b>$19.99 one-time purchase, no subscription</figcaption></figure>
+      </div>
+    </section>
 
-    <h2>3. Network Requests</h2>
-    <p>Troyvault uses your internet connection solely for:</p>
-    <ul>
-      <li><strong>Public Spot Prices:</strong> Fetching live precious metals spot prices (XAU, XAG, XPT, XPD) from public no-key market feeds: <code>api.gold-api.com</code>, with the open jsDelivr CDN (<code>cdn.jsdelivr.net</code>, serving the <code>@fawazahmed0/currency-api</code> dataset) as a fallback.</li>
-      <li><strong>Daily Exchange Rates:</strong> Fetching daily currency conversion rates (USD, EUR, GBP, CAD, AUD) from the open Frankfurter API (<code>api.frankfurter.app</code>).</li>
-      <li><strong>Optional Price Alerts:</strong> If you enable price alerts, Troyvault may show optional notifications and runs background spot-price checks about every 15 minutes (via Android WorkManager) against <code>api.gold-api.com</code> or jsDelivr (<code>@fawazahmed0/currency-api</code>); these checks stop when you remove your alerts.</li>
-      <li><strong>Google Play Billing:</strong> Processing and restoring the optional one-time Troyvault Pro upgrade directly through Google Play Billing. We never receive your payment card details.</li>
-    </ul>
-    <p>These requests contain no vault data, photos, or personal identifiers; as with any internet request, the service receives standard connection details such as your IP address.</p>
-    <p><strong>External Dealer Links:</strong> Tapping dealer links in the Best Prices tab opens external dealer websites (such as APMEX, JM Bullion, SD Bullion, Bullion Exchanges, Monument Metals, and Walmart) or price-comparison sites in your browser. Those sites are operated by third parties under their own privacy policies, and Troyvault does not control what they collect.</p>
+    <section id="features">
+      <div class="wrap">
+        <h2 class="sec-title">Built for stackers</h2>
+        <p class="sec-sub">Track gold, silver, platinum and palladium coins, bars and rounds, and see live melt value.</p>
+        <div class="features">
+          <div class="feat"><h3>Every detail of every piece</h3><p>Metal, weight, purity, quantity, purchase price, dealer, serial number, storage location and notes, with up to 6 labeled photos per piece.</p></div>
+          <div class="feat"><h3>Live value</h3><p>Live spot prices for gold, silver, platinum and palladium, multi-year spot history charts (1M to ALL), gold/silver ratio, and values in USD, EUR, GBP, CAD or AUD.</p></div>
+          <div class="feat"><h3>160+ coins &amp; bars built in</h3><p>An offline catalog of 160 common coins and bars pre-fills mint, weight and purity.</p></div>
+          <div class="feat"><h3>Private by design</h3><p>Optional PIN lock and fingerprint/face unlock, plus Discreet Mode to hide values.</p></div>
+          <div class="feat"><h3>Backups you control</h3><p>CSV and JSON export, plus AES-256 encrypted backup and restore files that stay in your hands.</p></div>
+          <div class="feat"><h3>Home-screen widget</h3><p>Spot prices on your home screen, plus junk silver and storage location breakdowns.</p></div>
+        </div>
+      </div>
+    </section>
 
-    <h2>4. Backups, Exports &amp; Android Auto-Backup</h2>
-    <p>Android cloud auto-backup is disabled (<code>android:allowBackup="false"</code>) so your private vault database is never silently synced to Google Drive. You control your own backups via AES-256-GCM encrypted <code>.troyvault</code> files, CSV/JSON exports, and local PDF reports.</p>
+    <section id="pricing">
+      <div class="wrap">
+        <h2 class="sec-title">Free forever. Pro is optional.</h2>
+        <p class="sec-sub">No subscriptions, ever. Lifetime Pro is a single one-time purchase.</p>
+        <div class="plans">
+          <div class="plan">
+            <div class="kicker">Free for everyone</div>
+            <h3>Free Forever</h3>
+            <p class="price">$0 · no ads · no account</p>
+            <ul>
+              <li>Unlimited pieces and all 6 photo slots</li>
+              <li>CSV and JSON export</li>
+              <li>AES-256 encrypted backup and restore files that you control</li>
+              <li>Search, live spot prices, 10-year charts, multi-currency and the home-screen widget</li>
+              <li>Optional PIN lock and fingerprint/face unlock, plus Discreet Mode to hide values</li>
+            </ul>
+          </div>
+          <div class="plan pro">
+            <div class="kicker">Troyvault Lifetime Pro</div>
+            <h3>$19.99 <span style="font-size:16px;color:var(--muted);font-weight:500">one-time</span></h3>
+            <p class="price">Optional · one-time purchase, no subscription</p>
+            <ul>
+              <li>3 luxury vault skins (Obsidian Foil, Champagne Ivory, Slate Platinum) with engraved frames</li>
+              <li>6-photo Insurance &amp; Legacy estate PDF dossier with family/beneficiary summary</li>
+              <li>Multiple named vaults (for example Home Safe, Bank Box, Family)</li>
+              <li>Stack goals and allocation targets with progress bars</li>
+              <li>Partial-lot sales with yearly realized profit/loss and tax-lot CSV and PDF exports</li>
+              <li>Scrap and jewelry karat melt calculator (10K–24K and 925 sterling) with dealer payout percentage</li>
+              <li>Unlimited background spot-price and gold/silver ratio alerts, checked about every 15 minutes</li>
+              <li>CSV import</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <h2>5. Security &amp; Biometrics</h2>
-    <p>Optional PIN lock hashes your PIN locally using PBKDF2-SHA256 with a random salt. Optional fingerprint or face unlock uses Android's native <code>BiometricPrompt</code> API; Troyvault never accesses or stores biometric templates.</p>
-
-    <h2>6. Contact</h2>
-    <p>If you have questions about this privacy policy, contact Gordon Gaming at <a href="mailto:vmhe7rpx@mail.grokbot.com">vmhe7rpx@mail.grokbot.com</a>.</p>
+    <section id="privacy" class="privacy">
+      <div class="wrap">
+        <h2 class="sec-title">Privacy &amp; Data Safety</h2>
+        <p class="sec-sub">No cloud, no tracking, EXIF metadata stripped on-device.</p>
+        <div class="priv-grid">
+          <div class="priv"><h3>No cloud</h3><p>Your holdings and photos stay on your device. Android cloud auto-backup is turned off, and there are no accounts.</p></div>
+          <div class="priv"><h3>No tracking</h3><p>Troyvault has no analytics or advertising SDKs. Internet is used only for public spot prices, daily exchange rates, optional price alerts you set, and Google Play purchases.</p></div>
+          <div class="priv"><h3>EXIF stripped on-device</h3><p>Coin photos are re-encoded on your phone to strip location (GPS) and camera metadata before they are saved.</p></div>
+        </div>
+        <p class="priv-more">Data safety: no data collected, no data shared. Backups are AES-256 encrypted files that you export and control. <a href="privacy-policy.html">Read the full privacy policy</a>.</p>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="https://github.com/ericmelita-web/troyvault/releases/download/v1.2.0/Troyvault-v1.2.apk">Beta APK (v1.2)</a>
+        <a href="mailto:vmhe7rpx@mail.grokbot.com">Contact</a>
+      </div>
+      <div>Troyvault: Gold &amp; Silver Vault · Developed by Gordon Software</div>
+      <p class="fine">Spot prices and dealer premiums are estimates for tracking only, not financial advice or an appraisal. Google Play is a trademark of Google LLC.</p>
+    </div>
+  </footer>
 </body>
 </html>
